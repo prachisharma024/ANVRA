@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Anvra — timeless pieces for everyday elegance and special moments.">
+  <title>Anvra | Everyday Elegance</title>
+  <style>
+    :root {
+      --ink: #302820;
+      --muted: #796e62;
+      --gold: #a9824b;
+      --gold-dark: #806037;
+      --cream: #fbf8f2;
+      --blush: #f1e8dc;
+      --line: #e9dfd2;
+      --white: #fffdf9;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--white);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.6;
+    }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+    .top-note {
+      padding: 8px 12px;
+      background: var(--ink);
+      color: #f8eee0;
+      text-align: center;
+      font: 700 .7rem/1.4 Arial, sans-serif;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    header { background: var(--white); border-bottom: 1px solid var(--line); }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 22px; }
+    .brand { font-size: 1.42rem; line-height: 1; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+    .brand span { color: var(--gold); } .brand-name { color: var(--ink) !important; letter-spacing: .18em; }
+    .nav-links { display: flex; align-items: center; gap: 28px; color: var(--muted); font: 600 .82rem Arial, sans-serif; }
+    .nav-links a:hover { color: var(--gold-dark); }
+    .nav-button, .button {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 12px 21px; border: 1px solid var(--gold); background: var(--gold);
+      color: white; font: 700 .78rem Arial, sans-serif; letter-spacing: .08em;
+      text-transform: uppercase; transition: .2s ease;
+    }
+    .nav-button:hover, .button:hover { background: var(--gold-dark); border-color: var(--gold-dark); }
+    .hero { background: var(--cream); }
+    .hero-grid { min-height: 570px; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 56px; padding-block: 58px; }
+    .eyebrow { color: var(--gold-dark); font: 700 .72rem Arial, sans-serif; letter-spacing: .2em; text-transform: uppercase; }
+    h1 { margin: 17px 0 18px; font-size: clamp(2.8rem, 5.4vw, 5rem); line-height: 1.03; font-weight: 400; letter-spacing: -.045em; }
+    h1 em { color: var(--gold-dark); font-style: italic; }
+    .hero-copy { max-width: 440px; margin: 0 0 27px; color: var(--muted); font-size: 1.04rem; }
+    .hero-image { width: 100%; height: 455px; object-fit: cover; object-position: center; }
+    .hero-image-frame { padding: 13px; border: 1px solid #d9c9b4; }
+    .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 20px; }
+    .quiet-link { color: var(--gold-dark); font: 700 .78rem Arial, sans-serif; letter-spacing: .07em; text-transform: uppercase; }
+    .section { padding: 76px 0; }
+    .section-heading { margin-bottom: 34px; text-align: center; }
+    h2 { margin: 10px 0 8px; font-size: clamp(2rem, 3.8vw, 3.1rem); font-weight: 400; line-height: 1.12; }
+    .section-heading p { max-width: 520px; margin: 0 auto; color: var(--muted); font-size: .96rem; }
+    .products { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .product { min-width: 0; }
+    .product-image { overflow: hidden; background: var(--blush); }
+    .product-image img { width: 100%; height: 300px; object-fit: cover; transition: transform .45s ease; }
+    .product:hover img { transform: scale(1.04); }
+    .product-info { padding: 15px 2px 0; text-align: center; }
+    .product-info h3 { margin: 0 0 3px; font-size: 1.14rem; font-weight: 400; }
+    .product-info p { margin: 0; color: var(--gold-dark); font: 700 .72rem Arial, sans-serif; letter-spacing: .1em; text-transform: uppercase; }
+    .story { background: var(--blush); }
+    .story-grid { display: grid; grid-template-columns: .95fr 1.05fr; align-items: center; gap: 62px; }
+    .story-image { width: 100%; height: 390px; object-fit: cover; }
+    .story-copy h2 { margin: 12px 0 16px; }
+    .story-copy p { color: var(--muted); }
+    .story-copy .button { margin-top: 12px; }
+    .footer { padding: 35px 0; background: var(--ink); color: #f7eee3; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .footer .brand { font-size: 1.1rem; }
+    .footer p { margin: 0; color: #d4c6b5; font: .78rem Arial, sans-serif; }
+    @media (max-width: 760px) {
+      .container { width: min(100% - 36px, 560px); }
+      .nav { min-height: 68px; }
+      .nav-links { display: none; }
+      .brand { font-size: 1.12rem; }
+      .nav-button { padding: 10px 12px; font-size: .67rem; }
+      .hero-grid { min-height: 0; grid-template-columns: 1fr; gap: 30px; padding-block: 43px 48px; }
+      h1 { max-width: 480px; font-size: clamp(2.8rem, 12vw, 4rem); }
+      .hero-copy { font-size: .98rem; }
+      .hero-image { height: 330px; }
+      .section { padding: 56px 0; }
+      .products { grid-template-columns: 1fr; gap: 28px; }
+      .product-image img { height: 330px; }
+      .story-grid { grid-template-columns: 1fr; gap: 27px; }
+      .story-image { height: 300px; }
+      .footer-inner { flex-direction: column; text-align: center; }
+    }
+    @media (max-width: 390px) {
+      .container { width: calc(100% - 32px); }
+      .top-note { font-size: .62rem; letter-spacing: .1em; }
+      .hero-image { height: 285px; }
+      .product-image img { height: 285px; }
+      .hero-actions { gap: 14px; }
+      .button { padding: 11px 15px; font-size: .7rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-note">A little sparkle for every story · Discover the collection</div>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#"><span class="brand-name">ANVRA</span></a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#collection">Collection</a>
+        <a href="#story">Our story</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="nav-button" href="#collection">Explore pieces</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Timeless · Thoughtful · You</span>
+          <h1>Elegance in<br><em>every detail.</em></h1>
+          <p class="hero-copy">Jewellery that makes the everyday feel special. Discover delicate designs, graceful details and pieces made to become part of your story.</p>
+          <div class="hero-actions">
+            <a class="button" href="#collection">Shop the collection</a>
+            <a class="quiet-link" href="#story">Discover Anvra →</a>
+          </div>
+        </div>
+        <div class="hero-image-frame">
+          <img class="hero-image" src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1000&q=85" alt="Elegant gold jewellery arranged in a warm, minimal setting">
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="collection">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">The edit</span>
+          <h2>Made to be treasured</h2>
+          <p>Find a favourite for every mood, from understated everyday pieces to little details that make an occasion memorable.</p>
+        </div>
+        <div class="products">
+          <article class="product">
+            <div class="product-image"><img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=800&q=85" alt="Minimal gold necklace displayed elegantly"></div>
+            <div class="product-info"><h3>Everyday Necklaces</h3><p>Subtle statement</p></div>
+          </article>
+          <article class="product">
+            <div class="product-image"><img src="https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=800&q=85" alt="Elegant pair of gold earrings"></div>
+            <div class="product-info"><h3>Graceful Earrings</h3><p>Light up your look</p></div>
+          </article>
+          <article class="product">
+            <div class="product-image"><img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=800&q=85" alt="Delicate rings and jewellery details"></div>
+            <div class="product-info"><h3>Meaningful Rings</h3><p>Little forever pieces</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section story" id="story">
+      <div class="container story-grid">
+        <img class="story-image" src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=900&q=85" alt="Carefully styled jewellery in a soft neutral setting">
+        <div class="story-copy">
+          <span class="eyebrow">The Anvra feeling</span>
+          <h2>Little details.<br>Lasting memories.</h2>
+          <p>At Anvra, we believe jewellery is more than an accessory. It can mark a milestone, celebrate a connection or simply add a little confidence to an ordinary day.</p>
+          <p>Explore pieces that feel personal, versatile and beautifully yours.</p>
+          <a class="button" href="mailto:hello@anvra.example">Get in touch</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="contact">
+    <div class="container footer-inner">
+      <a class="brand" href="#"><span class="brand-name">ANVRA</span></a>
+      <p>Jewellery for your everyday story.</p>
+      <p>© 2026 Anvra</p>
+    </div>
+  </footer>
+</body>
+</html>
